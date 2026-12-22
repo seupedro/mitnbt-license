@@ -1,55 +1,31 @@
-@font-face { font-family: Urbanist; src: url(urbanist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-:root {
-  --petrol: #0e2a3b; --deep: #0a2130; --slate: #173b50; --mist: #e8f0f3; --haze: #a9c1cc; --pen: #ff8d76;
-  --rim: #3c6379; --file: #cbdbe2; --snow: #f7fbfc;
-  color-scheme: dark;
+body { margin: 8px; background: #fff; color: #000; font: 14px/1.45 Verdana, Geneva, sans-serif; }
+#page { width: 85%; min-width: 0; max-width: 1100px; margin: 0 auto; background: #f6f6ef; }
+header { background: #a3bcd6; padding: 4px 6px; }
+header a { display: inline-block; padding: 3px 0; }
+header b { margin-right: 6px; }
+main, footer { padding: 4px 10px 12px; }
+a { color: #000; }
+header a, .item > a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 16px; margin: 12px 0 4px; }
+h2 { font-size: 14px; margin: 26px 0 6px; }
+p { margin: 6px 0; max-width: 46em; }
+ol, ul { margin: 6px 0; padding-left: 28px; }
+li { margin: 5px 0; max-width: 46em; }
+li::marker { color: #6b6b6b; }
+.sub, footer { color: #666; font-size: 12px; }
+.sub { display: block; }
+footer { border-top: 2px solid #a3bcd6; }
+footer a { color: #666; }
+label { display: inline-block; min-width: 10em; }
+input { font: 13px monospace; padding: 3px; width: 18em; max-width: 100%; box-sizing: border-box; }
+button { font: 13px Verdana, Geneva, sans-serif; padding: 3px 8px; }
+pre { font: 12px/1.4 monospace; margin: 6px 0; overflow-x: auto; }
+#license { background: #fff; border: 1px solid #ccc; padding: 8px; max-height: 26em; overflow: auto; }
+mark { background: #dfe9f3; }
+#said { min-height: 1.45em; }
+@media (max-width: 750px) {
+  body { margin: 0; font-size: 15px; } #page { width: auto; }
+  header a, footer a { padding: 8px 0; } input { font-size: 16px; padding: 7px; width: 100%; } button { font-size: 15px; padding: 9px 14px; }
+  .sub, footer { font-size: 13px; }
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--petrol); color: var(--mist); font: 400 1.125rem/1.65 Urbanist, "Avenir Next", sans-serif; }
-main, header, footer { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
-a { color: inherit; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: .22em; }
-a:hover { color: var(--pen); }
-:focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; border-radius: 6px; }
-header { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: center; padding-block: 1.25rem; }
-header strong { font-weight: 600; margin-right: auto; }
-header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-h1 { font-weight: 300; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.02em; max-width: 15ch; margin: clamp(2rem, 6vw, 4.5rem) 0 1.5rem; text-wrap: balance; }
-.lead { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.5; max-width: 36em; margin: 0; color: var(--haze); }
-h2 { font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 1rem; }
-section { margin-top: clamp(4rem, 9vw, 7rem); }
-section p { max-width: 38em; }
-
-.struck { list-style: none; display: flex; flex-wrap: wrap; gap: .1em .55em; padding: 0; margin: clamp(2.5rem, 6vw, 4rem) 0 0; font-weight: 250; font-size: clamp(2.1rem, 6.4vw, 5rem); line-height: 1.2; letter-spacing: -.02em; }
-.struck li { position: relative; }
-.struck li::after { content: ""; position: absolute; left: -.08em; right: -.08em; top: 56%; height: .055em; min-height: 3px; border-radius: 1em; background: var(--pen); transform: rotate(-1.6deg); transform-origin: left; }
-.struck li:nth-child(3n)::after { transform: rotate(1.2deg); }
-@media (prefers-reduced-motion: no-preference) {
-  .struck li::after { clip-path: inset(-1em 100% -1em 0); animation: strike .32s cubic-bezier(.6, 0, .3, 1) forwards; animation-delay: calc(.35s + var(--i) * .11s); }
-  @keyframes strike { to { clip-path: inset(-1em 0 -1em 0); } }
-}
-
-.maker { background: var(--deep); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
-label { display: block; font-weight: 500; margin-top: 1.1rem; }
-input { width: 100%; min-height: 48px; margin-top: .35rem; padding: .5rem 1.1rem; border: 1px solid var(--rim); border-radius: 1.5rem; background: var(--slate); color: var(--mist); font: inherit; }
-input::placeholder { color: var(--haze); }
-input:hover { border-color: var(--haze); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.6rem; }
-button { min-height: 48px; padding: .5rem 1.6rem; border: 0; border-radius: 1.5rem; background: var(--mist); color: var(--deep); font: 600 1.05rem Urbanist, sans-serif; cursor: pointer; }
-button:hover { background: var(--snow); }
-button:active { background: var(--haze); }
-.actions a { display: inline-flex; align-items: center; min-height: 44px; }
-pre { margin: 0; font: .84rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: break-word; }
-#license { max-height: 31rem; overflow: auto; color: var(--file); padding-right: 1rem; scrollbar-color: var(--rim) transparent; }
-#license mark { background: none; color: var(--pen); }
-.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(2rem, 6vw, 5rem); }
-.pair h3, dt { font-weight: 600; font-size: 1.15rem; margin: 0 0 .5rem; }
-.pair ul { margin: 0; padding-left: 1.1rem; }
-.pair li { margin-bottom: .5rem; }
-.pair li::marker { color: var(--pen); }
-.pair pre { background: var(--deep); border-radius: 1.1rem; padding: 1rem 1.25rem; }
-dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2.25rem clamp(2rem, 6vw, 5rem); }
-dd { margin: 0; color: var(--haze); max-width: 36em; }
-footer { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 2rem 3rem; color: var(--haze); }
-footer p { max-width: 44em; margin: 0 0 .75rem; }
-@media (max-width: 52rem) { .maker { grid-template-columns: minmax(0, 1fr); border-radius: 1.5rem; } #license { max-height: 22rem; white-space: pre; font-size: .76rem; padding-bottom: .75rem; } }
