@@ -18,36 +18,28 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#a3bcd6">
+<meta name="theme-color" content="#0e2a3b">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "MIT + NO US BIG TECH License", "alternateName": ["MITNBT-1.0", "MIT No Big Tech License"], "version": "1.0", "url": "https://seupedro.github.io/mitnbt-license/", "sameAs": "https://github.com/seupedro/mitnbt-license", "description": "Licença de software com os termos da MIT para todos, menos Google, Amazon, Anthropic, Apple, Meta, Microsoft, NVIDIA, OpenAI, Oracle e SpaceX. Preencha seu nome e copie.", "inLanguage": "en", "datePublished": "2026-12-22", "author": {"@type": "Person", "name": "seupedro", "url": "https://github.com/seupedro"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}, {"@type": "FAQPage", "inLanguage": "pt-BR", "mainEntity": [{"@type": "Question", "name": "É uma licença open source?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A definição de open source não permite deixar pessoas ou grupos de fora. O nome certo é “source-available”, código disponível. O GitHub mostra como “Other”."}}, {"@type": "Question", "name": "Posso usar num projeto que já é MIT?", "acceptedAnswer": {"@type": "Answer", "text": "Pode, se você tiver os direitos sobre todo o código, ou se todos os donos concordarem. As versões já lançadas continuam MIT para todo mundo, inclusive para as dez."}}, {"@type": "Question", "name": "Dá para misturar com código GPL?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A GPL não permite restrições extras como esta. Com código MIT, BSD ou Apache, mantenha os avisos deles e use esta licença só na sua parte."}}, {"@type": "Question", "name": "Ela impede que treinem IA com meu código?", "acceptedAnswer": {"@type": "Answer", "text": "Ela não dá às dez permissão para treinar e reserva os direitos de mineração de texto e dados na lei europeia. Mas não bloqueia um robô na prática, e a Justiça ainda discute se treinar exige permissão."}}, {"@type": "Question", "name": "Por que essas dez empresas?", "acceptedAnswer": {"@type": "Answer", "text": "Estão entre as maiores empresas de tecnologia dos Estados Unidos e fazem os maiores modelos de IA, ou o hardware e a nuvem onde eles rodam. A lista é fixa na versão 1.0. Outra lista seria uma versão nova."}}, {"@type": "Question", "name": "Qual a diferença para a MITNC, a MIT + NO CLAUDE?", "acceptedAnswer": {"@type": "Answer", "text": "A MITNC deixa de fora só a Anthropic. Esta deixa a Anthropic e mais nove. A ideia veio de lá, e o texto é próprio."}}, {"@type": "Question", "name": "Ela vale na Justiça?", "acceptedAnswer": {"@type": "Answer", "text": "Ainda não se sabe. Nenhum advogado revisou, e não conhecemos decisão sobre uma licença assim. Se muita coisa depender disso, fale com um advogado."}}, {"@type": "Question", "name": "Posso mudar o texto?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. O texto da licença está em domínio público (CC0). Se mudar o que ele diz, dê outro nome."}}]}]}</script>
 </head>
 <body>
-<div id="page">
-<header><b>MITNBT-1.0</b> <a href="#get">pegar</a> | <a href="#who">quem pode usar</a> | <a href="#faq">perguntas</a> | <a href="https://github.com/seupedro/mitnbt-license">github</a> | <a href="../" hreflang="en" lang="en">english</a></header>
+<header><strong>MITNBT-1.0</strong><a href="https://github.com/seupedro/mitnbt-license">GitHub</a><a href="../" hreflang="en" lang="en">English</a></header>
 <main>
 <h1>A licença MIT, sem as Big Techs americanas</h1>
-<p>Com a MITNBT-1.0, qualquer um pode usar, mudar, compartilhar e vender seu código, como na MIT. Dez empresas não têm direito nenhum sobre ele:</p>
-<ol>
-<li>Google <span class="sub" style="display:inline">(Alphabet, YouTube, DeepMind)</span></li>
-<li>Amazon <span class="sub" style="display:inline">(Amazon Web Services)</span></li>
-<li>Anthropic <span class="sub" style="display:inline">(Claude)</span></li>
-<li>Apple</li>
-<li>Meta <span class="sub" style="display:inline">(Facebook, Instagram, WhatsApp)</span></li>
-<li>Microsoft <span class="sub" style="display:inline">(GitHub, LinkedIn)</span></li>
-<li>NVIDIA</li>
-<li>OpenAI <span class="sub" style="display:inline">(ChatGPT)</span></li>
-<li>Oracle</li>
-<li>SpaceX <span class="sub" style="display:inline">(xAI, Grok, X)</span></li>
-</ol>
+<p class="lead">Com a MITNBT-1.0, qualquer um pode usar, mudar, compartilhar e vender seu código, como na MIT. Dez empresas não têm direito nenhum sobre ele:</p>
+<ul class="struck"><li style="--i:0">Google</li><li style="--i:1">Amazon</li><li style="--i:2">Anthropic</li><li style="--i:3">Apple</li><li style="--i:4">Meta</li><li style="--i:5">Microsoft</li><li style="--i:6">NVIDIA</li><li style="--i:7">OpenAI</li><li style="--i:8">Oracle</li><li style="--i:9">SpaceX</li></ul>
 
-<h2 id="get">Pegue a licença</h2>
+<section class="maker" id="get">
+<div>
+<h2>Pegue a licença</h2>
 <p>Preencha dois campos e ponha o texto num arquivo chamado LICENSE no seu repositório. O texto que vale é em inglês.</p>
-<p><label for="year">Ano</label> <input id="year" inputmode="numeric" autocomplete="off"></p>
-<p><label for="holder">Dono dos direitos</label> <input id="holder" autocomplete="name"></p>
-<p><button id="copy" type="button">Copiar licença</button> &nbsp;<a id="save" href="../LICENSE.txt" download="LICENSE">Baixar LICENSE</a></p>
+<label for="year">Ano</label><input id="year" inputmode="numeric" autocomplete="off">
+<label for="holder">Dono dos direitos</label><input id="holder" autocomplete="name" placeholder="Seu nome ou empresa">
+<div class="actions"><button id="copy" type="button">Copiar licença</button><a id="save" href="../LICENSE.txt" download="LICENSE">Baixar LICENSE</a></div>
 <p id="said" role="status" data-copied="Copiada." data-missing="Preencha antes o ano e o dono dos direitos." data-select="O navegador bloqueou a cópia. O texto está selecionado: copie pelo teclado."></p>
+</div>
 <pre id="license" lang="en" tabindex="0" aria-label="LICENSE">MIT + NO US BIG TECH License (MITNBT-1.0)
 SPDX-License-Identifier: LicenseRef-MITNBT-1.0
 
@@ -121,42 +113,38 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre>
+</section>
 
-<h2 id="who">Quem pode usar seu código</h2>
-<p>Fica de fora:</p>
-<ul><li>As dez empresas acima, e qualquer uma controlada por elas, como YouTube, AWS, GitHub ou WhatsApp</li><li>Quem estiver trabalhando para elas</li><li>Robôs de coleta e de treinamento que servem a elas</li></ul>
-<p>Pode usar:</p>
-<ul><li>Pessoas, startups, universidades e todas as outras empresas, inclusive dos Estados Unidos</li><li>Clientes das dez, e quem trabalha nelas, por conta própria</li><li>Você, com as ferramentas que quiser, inclusive as que elas fazem</li><li>Quem hospeda, como GitHub e AWS, só no que a hospedagem do seu projeto precisa</li></ul>
+<section>
+<h2>Quem pode usar seu código</h2>
+<div class="pair"><div><h3>Fica de fora</h3><ul><li>Google (Alphabet), Amazon, Anthropic, Apple, Meta, Microsoft, NVIDIA, OpenAI, Oracle e SpaceX, com a xAI e o X</li><li>Qualquer empresa controlada por uma delas, como YouTube, AWS, GitHub ou WhatsApp</li><li>Quem estiver trabalhando para elas</li><li>Robôs de coleta e de treinamento que servem a elas</li></ul></div><div><h3>Todo o resto</h3><ul><li>Pessoas, startups, universidades e todas as outras empresas, inclusive dos Estados Unidos</li><li>Clientes das dez, e quem trabalha nelas, por conta própria</li><li>Você, com as ferramentas que quiser, inclusive as que elas fazem</li><li>Quem hospeda, como GitHub e AWS, só no que a hospedagem do seu projeto precisa</li></ul></div></div>
+</section>
 
+<section>
 <h2>Declare no seu pacote</h2>
 <p>Ela não tem código SPDX oficial. As ferramentas aceitam o personalizado, LicenseRef-MITNBT-1.0.</p>
-<pre># pyproject.toml
-license = &quot;LicenseRef-MITNBT-1.0&quot;
-license-files = [&quot;LICENSE&quot;]
+<div class="pair"><div><h3>pyproject.toml</h3><pre>license = &quot;LicenseRef-MITNBT-1.0&quot;
+license-files = [&quot;LICENSE&quot;]</pre></div><div><h3>Cargo.toml</h3><pre>license-file = "LICENSE"</pre></div><div><h3>package.json</h3><pre>"license": "SEE LICENSE IN LICENSE"</pre></div></div>
+</section>
 
-# Cargo.toml
-license-file = "LICENSE"
-
-// package.json
-"license": "SEE LICENSE IN LICENSE"</pre>
-
-<h2 id="faq">Perguntas</h2>
-<ol>
-<li>É uma licença open source?<span class="sub">Não. A definição de open source não permite deixar pessoas ou grupos de fora. O nome certo é “source-available”, código disponível. O GitHub mostra como “Other”.</span></li>
-<li>Posso usar num projeto que já é MIT?<span class="sub">Pode, se você tiver os direitos sobre todo o código, ou se todos os donos concordarem. As versões já lançadas continuam MIT para todo mundo, inclusive para as dez.</span></li>
-<li>Dá para misturar com código GPL?<span class="sub">Não. A GPL não permite restrições extras como esta. Com código MIT, BSD ou Apache, mantenha os avisos deles e use esta licença só na sua parte.</span></li>
-<li>Ela impede que treinem IA com meu código?<span class="sub">Ela não dá às dez permissão para treinar e reserva os direitos de mineração de texto e dados na lei europeia. Mas não bloqueia um robô na prática, e a Justiça ainda discute se treinar exige permissão.</span></li>
-<li>Por que essas dez empresas?<span class="sub">Estão entre as maiores empresas de tecnologia dos Estados Unidos e fazem os maiores modelos de IA, ou o hardware e a nuvem onde eles rodam. A lista é fixa na versão 1.0. Outra lista seria uma versão nova.</span></li>
-<li>Qual a diferença para a MITNC, a MIT + NO CLAUDE?<span class="sub">A MITNC deixa de fora só a Anthropic. Esta deixa a Anthropic e mais nove. A ideia veio de lá, e o texto é próprio.</span></li>
-<li>Ela vale na Justiça?<span class="sub">Ainda não se sabe. Nenhum advogado revisou, e não conhecemos decisão sobre uma licença assim. Se muita coisa depender disso, fale com um advogado.</span></li>
-<li>Posso mudar o texto?<span class="sub">Pode. O texto da licença está em domínio público (CC0). Se mudar o que ele diz, dê outro nome.</span></li>
-</ol>
+<section>
+<h2>Perguntas</h2>
+<dl>
+<div><dt>É uma licença open source?</dt><dd>Não. A definição de open source não permite deixar pessoas ou grupos de fora. O nome certo é “source-available”, código disponível. O GitHub mostra como “Other”.</dd></div>
+<div><dt>Posso usar num projeto que já é MIT?</dt><dd>Pode, se você tiver os direitos sobre todo o código, ou se todos os donos concordarem. As versões já lançadas continuam MIT para todo mundo, inclusive para as dez.</dd></div>
+<div><dt>Dá para misturar com código GPL?</dt><dd>Não. A GPL não permite restrições extras como esta. Com código MIT, BSD ou Apache, mantenha os avisos deles e use esta licença só na sua parte.</dd></div>
+<div><dt>Ela impede que treinem IA com meu código?</dt><dd>Ela não dá às dez permissão para treinar e reserva os direitos de mineração de texto e dados na lei europeia. Mas não bloqueia um robô na prática, e a Justiça ainda discute se treinar exige permissão.</dd></div>
+<div><dt>Por que essas dez empresas?</dt><dd>Estão entre as maiores empresas de tecnologia dos Estados Unidos e fazem os maiores modelos de IA, ou o hardware e a nuvem onde eles rodam. A lista é fixa na versão 1.0. Outra lista seria uma versão nova.</dd></div>
+<div><dt>Qual a diferença para a MITNC, a MIT + NO CLAUDE?</dt><dd>A MITNC deixa de fora só a Anthropic. Esta deixa a Anthropic e mais nove. A ideia veio de lá, e o texto é próprio.</dd></div>
+<div><dt>Ela vale na Justiça?</dt><dd>Ainda não se sabe. Nenhum advogado revisou, e não conhecemos decisão sobre uma licença assim. Se muita coisa depender disso, fale com um advogado.</dd></div>
+<div><dt>Posso mudar o texto?</dt><dd>Pode. O texto da licença está em domínio público (CC0). Se mudar o que ele diz, dê outro nome.</dd></div>
+</dl>
+</section>
 </main>
 <footer>
-<p>Escrita por <a href="https://github.com/seupedro">seupedro</a> | <a href="https://github.com/seupedro/mitnbt-license">Código no GitHub</a> | <a href="../LICENSE.txt">Texto puro</a></p>
+<p>Escrita por <a href="https://github.com/seupedro">seupedro</a>. <a href="https://github.com/seupedro/mitnbt-license">Código no GitHub</a>. <a href="../LICENSE.txt">Texto puro</a>.</p>
 <p>Esta página não é orientação jurídica. Os nomes das empresas são dos donos deles, que não têm relação com esta licença.</p>
 </footer>
-</div>
 <script src="../license.js" defer></script>
 </body>
 </html>

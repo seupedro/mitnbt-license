@@ -5,8 +5,7 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS, URL, REPO = ROOT / "docs", "https://seupedro.github.io/mitnbt-license/", "https://github.com/seupedro/mitnbt-license"
-NAMES = [("Google", "Alphabet, YouTube, DeepMind"), ("Amazon", "Amazon Web Services"), ("Anthropic", "Claude"), ("Apple", ""), ("Meta", "Facebook, Instagram, WhatsApp"),
-         ("Microsoft", "GitHub, LinkedIn"), ("NVIDIA", ""), ("OpenAI", "ChatGPT"), ("Oracle", ""), ("SpaceX", "xAI, Grok, X")]
+NAMES = ["Google", "Amazon", "Anthropic", "Apple", "Meta", "Microsoft", "NVIDIA", "OpenAI", "Oracle", "SpaceX"]
 TOML = 'license = "LicenseRef-MITNBT-1.0"\nlicense-files = ["LICENSE"]'
 
 EN = dict(
@@ -16,13 +15,13 @@ EN = dict(
     h1="The MIT license, without US Big\u00a0Tech",
     lead="MITNBT-1.0 lets anyone use, change, share and sell your code, as MIT does. Ten companies get no rights to it:",
     make="Get the license", make_p="Fill in two fields, then put the text in a file called LICENSE in your repository.",
-    year="Year", holder="Copyright holder", copy="Copy license", save="Download LICENSE",
+    year="Year", holder="Copyright holder", ph="Your name or company", copy="Copy license", save="Download LICENSE",
     copied="Copied.", missing="Fill in the year and the copyright holder first.", select="Your browser blocked copying. The text is selected: copy it with your keyboard.",
-    who="Who can use your code", no="Left out", yes="Can use it",
-    no_l=["The ten companies above, and any business one of them controls, such as YouTube, AWS, GitHub or WhatsApp", "Anyone while doing work for them", "Crawlers and training pipelines that serve them"],
+    who="Who can use your code", no="Left out", yes="Everyone else",
+    no_l=["Google (Alphabet), Amazon, Anthropic, Apple, Meta, Microsoft, NVIDIA, OpenAI, Oracle, and SpaceX with xAI and X", "Any business one of them controls, such as YouTube, AWS, GitHub or WhatsApp", "Anyone while doing work for them", "Crawlers and training pipelines that serve them"],
     yes_l=["People, startups, universities and every other company, in the United States too", "Customers of the ten, and people who work there, on their own time", "You, with any tools you like, including ones the ten make", "Hosts like GitHub and AWS, only as far as hosting your project needs"],
     meta="Name it in your package", meta_p="It has no official SPDX id. Package tools accept the custom one, LicenseRef-MITNBT-1.0.",
-    faq="Questions", nav_get="get it", nav_who="who can use it", nav_faq="questions",
+    faq="Questions",
     qa=[("Is this an open source license?", "No. The Open Source Definition doesn't allow leaving out persons or groups, so the right name is source-available. GitHub shows it as “Other”."),
         ("Can I use it for a project that is already MIT?", "Yes, if you hold the copyright to all of it, or everyone who does agrees. Versions you already released stay under MIT for everyone, the ten included."),
         ("Can it be mixed with GPL code?", "No. The GPL doesn't allow extra restrictions like this one. With MIT, BSD or Apache code, keep their notices and apply this license only to your own part."),
@@ -40,13 +39,13 @@ PT = dict(
     h1="A licença MIT, sem as Big\u00a0Techs americanas",
     lead="Com a MITNBT-1.0, qualquer um pode usar, mudar, compartilhar e vender seu código, como na MIT. Dez empresas não têm direito nenhum sobre ele:",
     make="Pegue a licença", make_p="Preencha dois campos e ponha o texto num arquivo chamado LICENSE no seu repositório. O texto que vale é em inglês.",
-    year="Ano", holder="Dono dos direitos", copy="Copiar licença", save="Baixar LICENSE",
+    year="Ano", holder="Dono dos direitos", ph="Seu nome ou empresa", copy="Copiar licença", save="Baixar LICENSE",
     copied="Copiada.", missing="Preencha antes o ano e o dono dos direitos.", select="O navegador bloqueou a cópia. O texto está selecionado: copie pelo teclado.",
-    who="Quem pode usar seu código", no="Fica de fora", yes="Pode usar",
-    no_l=["As dez empresas acima, e qualquer uma controlada por elas, como YouTube, AWS, GitHub ou WhatsApp", "Quem estiver trabalhando para elas", "Robôs de coleta e de treinamento que servem a elas"],
+    who="Quem pode usar seu código", no="Fica de fora", yes="Todo o resto",
+    no_l=["Google (Alphabet), Amazon, Anthropic, Apple, Meta, Microsoft, NVIDIA, OpenAI, Oracle e SpaceX, com a xAI e o X", "Qualquer empresa controlada por uma delas, como YouTube, AWS, GitHub ou WhatsApp", "Quem estiver trabalhando para elas", "Robôs de coleta e de treinamento que servem a elas"],
     yes_l=["Pessoas, startups, universidades e todas as outras empresas, inclusive dos Estados Unidos", "Clientes das dez, e quem trabalha nelas, por conta própria", "Você, com as ferramentas que quiser, inclusive as que elas fazem", "Quem hospeda, como GitHub e AWS, só no que a hospedagem do seu projeto precisa"],
     meta="Declare no seu pacote", meta_p="Ela não tem código SPDX oficial. As ferramentas aceitam o personalizado, LicenseRef-MITNBT-1.0.",
-    faq="Perguntas", nav_get="pegar", nav_who="quem pode usar", nav_faq="perguntas",
+    faq="Perguntas",
     qa=[("É uma licença open source?", "Não. A definição de open source não permite deixar pessoas ou grupos de fora. O nome certo é “source-available”, código disponível. O GitHub mostra como “Other”."),
         ("Posso usar num projeto que já é MIT?", "Pode, se você tiver os direitos sobre todo o código, ou se todos os donos concordarem. As versões já lançadas continuam MIT para todo mundo, inclusive para as dez."),
         ("Dá para misturar com código GPL?", "Não. A GPL não permite restrições extras como esta. Com código MIT, BSD ou Apache, mantenha os avisos deles e use esta licença só na sua parte."),
@@ -68,8 +67,8 @@ def page(t, text):
         {"@type": "FAQPage", "inLanguage": t["lang"], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["qa"]]}]}
     ld = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
-    names = "".join(f"<li>{n}" + (f' <span class="sub" style="display:inline">({more})</span>' if more else "") + "</li>\n" for n, more in NAMES)
-    qa = "".join(f"<li>{e(q)}<span class=\"sub\">{e(a)}</span></li>\n" for q, a in t["qa"])
+    names = "".join(f'<li style="--i:{i}">{n}</li>' for i, n in enumerate(NAMES))
+    qa = "".join(f"<div><dt>{e(q)}</dt><dd>{e(a)}</dd></div>\n" for q, a in t["qa"])
     here = URL + t["path"]
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -91,54 +90,52 @@ def page(t, text):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#a3bcd6">
+<meta name="theme-color" content="#0e2a3b">
 <link rel="icon" href="{t['up']}icon.svg" type="image/svg+xml">
+<link rel="preload" href="{t['up']}urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{t['up']}style.css">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<div id="page">
-<header><b>MITNBT-1.0</b> <a href="#get">{e(t['nav_get'])}</a> | <a href="#who">{e(t['nav_who'])}</a> | <a href="#faq">{e(t['nav_faq'])}</a> | <a href="{REPO}">github</a> | <a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2].lower()}</a></header>
+<header><strong>MITNBT-1.0</strong><a href="{REPO}">GitHub</a><a href="{t['other'][0]}" hreflang="{t['other'][1]}" lang="{t['other'][1]}">{t['other'][2]}</a></header>
 <main>
 <h1>{e(t['h1'])}</h1>
-<p>{e(t['lead'])}</p>
-<ol>
-{names}</ol>
+<p class="lead">{e(t['lead'])}</p>
+<ul class="struck">{names}</ul>
 
-<h2 id="get">{e(t['make'])}</h2>
+<section class="maker" id="get">
+<div>
+<h2>{e(t['make'])}</h2>
 <p>{e(t['make_p'])}</p>
-<p><label for="year">{e(t['year'])}</label> <input id="year" inputmode="numeric" autocomplete="off"></p>
-<p><label for="holder">{e(t['holder'])}</label> <input id="holder" autocomplete="name"></p>
-<p><button id="copy" type="button">{e(t['copy'])}</button> &nbsp;<a id="save" href="{t['up']}LICENSE.txt" download="LICENSE">{e(t['save'])}</a></p>
+<label for="year">{e(t['year'])}</label><input id="year" inputmode="numeric" autocomplete="off">
+<label for="holder">{e(t['holder'])}</label><input id="holder" autocomplete="name" placeholder="{e(t['ph'])}">
+<div class="actions"><button id="copy" type="button">{e(t['copy'])}</button><a id="save" href="{t['up']}LICENSE.txt" download="LICENSE">{e(t['save'])}</a></div>
 <p id="said" role="status" data-copied="{e(t['copied'])}" data-missing="{e(t['missing'])}" data-select="{e(t['select'])}"></p>
+</div>
 <pre id="license" lang="en" tabindex="0" aria-label="LICENSE">{lic}</pre>
+</section>
 
-<h2 id="who">{e(t['who'])}</h2>
-<p>{e(t['no'])}:</p>
-<ul>{li(t['no_l'])}</ul>
-<p>{e(t['yes'])}:</p>
-<ul>{li(t['yes_l'])}</ul>
+<section>
+<h2>{e(t['who'])}</h2>
+<div class="pair"><div><h3>{e(t['no'])}</h3><ul>{li(t['no_l'])}</ul></div><div><h3>{e(t['yes'])}</h3><ul>{li(t['yes_l'])}</ul></div></div>
+</section>
 
+<section>
 <h2>{e(t['meta'])}</h2>
 <p>{e(t['meta_p'])}</p>
-<pre># pyproject.toml
-{e(TOML)}
+<div class="pair"><div><h3>pyproject.toml</h3><pre>{e(TOML)}</pre></div><div><h3>Cargo.toml</h3><pre>license-file = "LICENSE"</pre></div><div><h3>package.json</h3><pre>"license": "SEE LICENSE IN LICENSE"</pre></div></div>
+</section>
 
-# Cargo.toml
-license-file = "LICENSE"
-
-// package.json
-"license": "SEE LICENSE IN LICENSE"</pre>
-
-<h2 id="faq">{e(t['faq'])}</h2>
-<ol>
-{qa}</ol>
+<section>
+<h2>{e(t['faq'])}</h2>
+<dl>
+{qa}</dl>
+</section>
 </main>
 <footer>
-<p>{e(t['foot'])} <a href="https://github.com/seupedro">seupedro</a> | <a href="{REPO}">{e(t['src'])}</a> | <a href="{t['up']}LICENSE.txt">{e(t['raw'])}</a></p>
+<p>{e(t['foot'])} <a href="https://github.com/seupedro">seupedro</a>. <a href="{REPO}">{e(t['src'])}</a>. <a href="{t['up']}LICENSE.txt">{e(t['raw'])}</a>.</p>
 <p>{e(t['legal'])}</p>
 </footer>
-</div>
 <script src="{t['up']}license.js" defer></script>
 </body>
 </html>
