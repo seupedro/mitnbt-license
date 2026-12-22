@@ -6,6 +6,8 @@
 
 For people who want to share their work with the world without giving it to the companies that need it least. The text is in [`LICENSE`](LICENSE). The idea comes from the [MIT + NO CLAUDE License](https://github.com/the-shop/mitnc), which leaves out one of the ten.
 
+**[Fill in your name and copy it from the site](https://seupedro.github.io/mitnbt-license/)**, in English or [Portuguese](https://seupedro.github.io/mitnbt-license/pt/).
+
 ## Who is left out
 
 | Company | Which includes |
